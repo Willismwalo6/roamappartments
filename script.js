@@ -2,8 +2,9 @@
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('show');io.unobserve(x.target)}}),{threshold:.12});$('.rv').forEach(e=>io.observe(e));
 const sl=$('.slide'),dt=$('.dots button');let i=0,t;const go=n=>{sl[i]?.classList.remove('on');dt[i]?.classList.remove('on');i=(n+sl.length)%sl.length;sl[i]?.classList.add('on');dt[i]?.classList.add('on')};
 if(sl.length){go(0);t=setInterval(()=>go(i+1),5500);dt.forEach((d,n)=>d.onclick=()=>{clearInterval(t);go(n)})}
+window.addEventListener("load",()=>$("img[data-src]").forEach(i=>{i.srcset=i.dataset.srcset;i.src=i.dataset.src}));
 const lb=document.getElementById('lb'),li=lb&&lb.querySelector('img');let gl=[],gi=0;
-const show=n=>{gi=(n+gl.length)%gl.length;li.src=gl[gi].src;li.alt=gl[gi].alt};
+const show=n=>{gi=(n+gl.length)%gl.length;li.src=gl[gi].dataset.full||gl[gi].src;li.alt=gl[gi].alt};
 $('.mason .ph, .zoom').forEach(f=>f.addEventListener('click',()=>{const im=f.querySelector('img');if(!im||im.style.display==='none')return;gl=$('.mason .ph img, .zoom img').filter(x=>x.style.display!=='none');show(gl.indexOf(im));lb.classList.add('on')}));
 if(lb){lb.onclick=e=>{if(e.target===lb||e.target.dataset.x)lb.classList.remove('on')};lb.querySelector('.p').onclick=()=>show(gi-1);lb.querySelector('.n').onclick=()=>show(gi+1);
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(gi-1);if(e.key==='ArrowRight')show(gi+1)})}

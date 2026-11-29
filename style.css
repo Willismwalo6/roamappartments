@@ -78,3 +78,7 @@ footer{background:#1d1815;color:#cdbfa8;padding:70px 0 26px;font-size:.92rem}foo
 .hero h1{max-width:720px}.hero h1 em{color:var(--gold);font-style:italic}
 .story{max-width:400px;margin-top:34px;padding:24px 26px;border-left:2px solid var(--gold);background:rgba(20,15,12,.5);backdrop-filter:blur(10px);border-radius:0 var(--r) var(--r) 0}.story h3{color:#fff;margin-bottom:8px}.story p{font-size:.95rem;margin:0;font-family:'Cormorant Garamond',serif;font-size:1.2rem;line-height:1.45}.story a{display:inline-block;margin-top:12px;color:var(--gold);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}.story .eyebrow{margin-bottom:8px}
 @media(min-width:1050px){.hero:not(.phero) .wrap{position:relative}.hero:not(.phero) .story{position:absolute;right:0;bottom:100px;margin:0}}
+.fimg{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:8px;background:#d9cbb0}.feat h3{margin-top:10px}
+.rev h3{font:600 .8rem Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}.rev p{font-size:1.15rem}.rev b{color:#e9dfcd}
+.slide img{background:#2a2522}
+.feat .inq{margin:4px 0 6px}
