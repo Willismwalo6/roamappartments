@@ -1,5 +1,5 @@
 (()=>{const $=(s,c=document)=>[...c.querySelectorAll(s)];
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('show');io.unobserve(x.target)}}),{threshold:.12});$('.rv').forEach(e=>io.observe(e));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('show');io.unobserve(x.target)}}),{threshold:.12});$('.rv').forEach(e=>io.observe(e));setTimeout(()=>$('.rv:not(.show)').forEach(e=>e.classList.add('show')),3500);
 const sl=$('.slide'),dt=$('.dots button');let i=0,t;const go=n=>{sl[i]?.classList.remove('on');dt[i]?.classList.remove('on');i=(n+sl.length)%sl.length;sl[i]?.classList.add('on');dt[i]?.classList.add('on')};
 if(sl.length){go(0);t=setInterval(()=>go(i+1),5500);dt.forEach((d,n)=>d.onclick=()=>{clearInterval(t);go(n)})}
 window.addEventListener("load",()=>$("img[data-src]").forEach(i=>{i.srcset=i.dataset.srcset;i.src=i.dataset.src}));
